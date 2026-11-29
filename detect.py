@@ -122,3 +122,17 @@ zero = [r["domeniu"] for r in rezultate if not r["tehnologii"]]
 print("Site-uri:", len(rezultate), "| Detectii:", total,
       "| Tehnologii distincte:", len(distincte), "| Site-uri cu 0:", len(zero))
 print("Fara tehnologii:", zero)
+# ---------- 4. Output final (engleza) ----------
+with open("erori.json") as f:
+    erori = json.load(f)
+
+output = [{"domain": r["domeniu"],
+           "technologies": [{"name": t["tehnologie"], "evidence": t["dovada"]}
+                            for t in r["tehnologii"]]}
+          for r in rezultate]
+output += [{"domain": e["domeniu"], "technologies": [], "error": e["eroare"]}
+           for e in erori]
+
+with open("output.json", "w") as f:
+    json.dump(output, f, indent=2, ensure_ascii=False)
+print("output.json scris:", len(output), "domenii")
